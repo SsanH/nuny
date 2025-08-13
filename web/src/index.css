@@ -1,0 +1,159 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Dark theme variables */
+[data-theme="dark"] {
+  --bs-body-bg: #1a1a1a;
+  --bs-body-color: #ffffff;
+  --bs-primary: #4285f4;
+  --bs-secondary: #5f6368;
+  --bs-dark: #ffffff;
+  --bs-light: #2d2d2d;
+}
+
+[data-theme="dark"] body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+[data-theme="dark"] .bg-light {
+  background-color: var(--bs-light) !important;
+}
+
+[data-theme="dark"] .text-dark {
+  color: var(--bs-dark) !important;
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: #2d2d2d !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .border {
+  border-color: #5f6368 !important;
+}
+
+[data-theme="dark"] .list-group-item {
+  background-color: #2d2d2d;
+  color: #ffffff;
+  border-color: #5f6368;
+}
+
+[data-theme="dark"] .list-group-item:hover {
+  background-color: #404040;
+}
+
+[data-theme="dark"] .form-control {
+  background-color: #2d2d2d;
+  color: #ffffff;
+  border-color: #5f6368;
+}
+
+[data-theme="dark"] .form-control:focus {
+  background-color: #2d2d2d;
+  color: #ffffff;
+  border-color: #4285f4;
+  box-shadow: 0 0 0 0.2rem rgba(66, 133, 244, 0.25);
+}
+
+[data-theme="dark"] .btn-outline-secondary {
+  color: #ffffff;
+  border-color: #5f6368;
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover {
+  background-color: #5f6368;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .navbar-light {
+  background-color: #2d2d2d !important;
+}
+
+[data-theme="dark"] .navbar-light .navbar-brand,
+[data-theme="dark"] .navbar-light .navbar-nav .nav-link {
+  color: #ffffff !important;
+}
+
+/* Gmail-like styling */
+.gmail-sidebar {
+  background-color: #f8f9fa;
+  min-height: calc(100vh - 56px);
+  border-right: 1px solid #dee2e6;
+}
+
+[data-theme="dark"] .gmail-sidebar {
+  background-color: #2d2d2d;
+  border-right-color: #5f6368;
+}
+
+.gmail-main-content {
+  background-color: #ffffff;
+  min-height: calc(100vh - 56px);
+}
+
+[data-theme="dark"] .gmail-main-content {
+  background-color: #1a1a1a;
+}
+
+.mail-item {
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.mail-item:hover {
+  background-color: #f8f9fa;
+}
+
+[data-theme="dark"] .mail-item {
+  border-bottom-color: #5f6368;
+}
+
+[data-theme="dark"] .mail-item:hover {
+  background-color: #404040;
+}
+
+.mail-unread {
+  font-weight: bold;
+}
+
+.compose-button {
+  border-radius: 16px;
+  padding: 12px 24px;
+  font-weight: 500;
+}
+
+.sidebar-nav .nav-link {
+  color: #5f6368;
+  padding: 8px 16px;
+  border-radius: 0 16px 16px 0;
+  margin-right: 8px;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+  background-color: #fce8e6;
+  color: #d93025;
+}
+
+[data-theme="dark"] .sidebar-nav .nav-link {
+  color: #9aa0a6;
+}
+
+[data-theme="dark"] .sidebar-nav .nav-link:hover,
+[data-theme="dark"] .sidebar-nav .nav-link.active {
+  background-color: #404040;
+  color: #4285f4;
+}

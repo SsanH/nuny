@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+*/build/
+
+# Local configuration files
+local.properties
+
+# Log/OS
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# Android Studio
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Keystore files (do not commit real keys)
+*.keystore
+*.jks
+
+# Misc
+*/.classpath
+*/.project
+*/.settings/
+*.apk
+*.ap_ 
+output.json

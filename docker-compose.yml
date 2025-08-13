@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # Backend Server (Exercise 3)
+  server:
+    build: ./server
+    container_name: gmail-replica-server
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGO_URI=mongodb://mongo:27017/gmail
+      - MONGO_DB=gmail
+    networks:
+      - gmail-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  mongo:
+    image: mongo:6.0
+    container_name: gmail-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - gmail-network
+    restart: unless-stopped
+
+  # Frontend Web Application
+  web:
+    build: ./web
+    container_name: gmail-replica-web
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+      - mongo
+    networks:
+      - gmail-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  gmail-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
